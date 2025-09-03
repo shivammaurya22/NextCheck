@@ -1,15 +1,14 @@
-import { Geist, Geist_Mono } from "next/font/google";
+
+import { Poppins } from 'next/font/google'
+// import SidebarPage from "@/components/SidebarPage";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const poppins = Poppins({
+  weight: ['400', '600'],
+  subsets: ['latin'],
+})
+
 
 export const metadata = {
   title: "Create Next App",
@@ -18,11 +17,13 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+    <html lang="en" className={poppins.className}>
+      <body className="flex">
+        {/* Sidebar on the left */}
+        {/* <SidebarPage /> */}
+
+        {/* Page content on the right */}
+        <main className="flex-1 p-6">{children}</main>
       </body>
     </html>
   );
